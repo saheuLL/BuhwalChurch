@@ -117,7 +117,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
               <button
                 onClick={() => setCurrentPage(1)}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
                 aria-label="첫 페이지"
               >
                 <ChevronsLeft className="w-4 h-4" />
@@ -125,7 +125,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
               <button
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
                 aria-label="이전 페이지"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -135,7 +135,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
                 <button
                   key={page}
                   onClick={() => setCurrentPage(page)}
-                  className={`w-8 h-8 flex items-center justify-center text-[14px] ${
+                  className={`w-8 h-8 flex items-center justify-center text-[14px] cursor-pointer transition-colors ${
                     currentPage === page
                       ? "text-[#fcaa4c] font-bold"
                       : "text-gray-500 hover:text-gray-700"
@@ -148,7 +148,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
               <button
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
                 aria-label="다음 페이지"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -156,7 +156,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
               <button
                 onClick={() => setCurrentPage(totalPages)}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
                 aria-label="마지막 페이지"
               >
                 <ChevronsRight className="w-4 h-4" />
