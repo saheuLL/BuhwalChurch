@@ -45,9 +45,13 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-northeast-2
 
-        #S3 복사
+        #S3 복사 (HTML/이미지 등: 항상 서버에 변경 여부 확인 → 교체한 이미지가 바로 반영)
       - name: Deploy to S3
-        run: aws s3 sync ./web/out s3://buhwalch-bucket --delete --exclude "jubo-images/*" --exclude "praise-images/*"
+        run: aws s3 sync ./web/out s3://buhwalch-bucket --delete --exclude "jubo-images/*" --exclude "praise-images/*" --exclude "_next/static/*" --cache-control "no-cache"
+
+        #S3 복사 (_next/static: 파일명에 해시가 포함되어 있어 장기 캐시)
+      - name: Deploy static assets to S3
+        run: aws s3 sync ./web/out/_next/static s3://buhwalch-bucket/_next/static --delete --cache-control "public,max-age=31536000,immutable"
 
         #Cloudfront Invalidation
       - name: Cloudfront Invalidation
