@@ -51,14 +51,14 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
   const paginatedItems = filteredItems.slice(startIndex, startIndex + itemsPerPage)
 
   return (
-    <section className="py-8 sm:py-12 bg-white">
+    <section className="py-8 sm:py-12 bg-white dark:bg-neutral-900">
       <div className="max-w-[1100px] mx-auto px-4">
         {/* 검색 영역 */}
         <div className="flex justify-end items-center gap-2 mb-6">
           <select
             value={searchType}
             onChange={(e) => setSearchType(e.target.value)}
-            className="h-10 px-3 border border-gray-300 text-[14px] focus:outline-none focus:border-gray-400"
+            className="h-10 px-3 border border-gray-300 dark:border-neutral-600 text-[14px] focus:outline-none focus:border-gray-400"
           >
             <option value="전체">전체</option>
             <option value="제목">제목</option>
@@ -71,21 +71,21 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
                 setSearchQuery(e.target.value)
                 setCurrentPage(1) // 검색 시 1페이지로 리셋
               }}
-              className="h-10 w-[200px] sm:w-[300px] px-3 pr-10 border border-gray-300 text-[14px] focus:outline-none focus:border-gray-400"
+              className="h-10 w-[200px] sm:w-[300px] px-3 pr-10 border border-gray-300 dark:border-neutral-600 text-[14px] focus:outline-none focus:border-gray-400"
               placeholder="검색어를 입력하세요"
             />
-            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700">
+            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
               <Search className="w-4 h-4" />
             </button>
           </div>
         </div>
 
         {/* 테이블 헤더 */}
-        <div className="border-t-2 border-gray-800">
-          <div className="grid grid-cols-[60px_1fr_100px] sm:grid-cols-[80px_1fr_120px] items-center py-3 border-b border-gray-300 bg-white">
-            <span className="text-center text-[14px] sm:text-[15px] font-medium text-gray-700">NO</span>
-            <span className="text-center text-[14px] sm:text-[15px] font-medium text-gray-700">제목</span>
-            <span className="text-center text-[14px] sm:text-[15px] font-medium text-gray-700">작성일</span>
+        <div className="border-t-2 border-gray-800 dark:border-gray-300">
+          <div className="grid grid-cols-[60px_1fr_100px] sm:grid-cols-[80px_1fr_120px] items-center py-3 border-b border-gray-300 dark:border-neutral-600 bg-white dark:bg-neutral-900">
+            <span className="text-center text-[14px] sm:text-[15px] font-medium text-gray-700 dark:text-gray-200">NO</span>
+            <span className="text-center text-[14px] sm:text-[15px] font-medium text-gray-700 dark:text-gray-200">제목</span>
+            <span className="text-center text-[14px] sm:text-[15px] font-medium text-gray-700 dark:text-gray-200">작성일</span>
           </div>
 
           {/* 테이블 본문 */}
@@ -93,18 +93,18 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
             <Link
               key={item.id}
               href={`/jubo/${item.rawDate}`}
-              className="grid grid-cols-[60px_1fr_100px] sm:grid-cols-[80px_1fr_120px] items-center py-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors"
+              className="grid grid-cols-[60px_1fr_100px] sm:grid-cols-[80px_1fr_120px] items-center py-4 border-b border-gray-200 dark:border-neutral-700 hover:bg-gray-50 dark:hover:bg-neutral-700 cursor-pointer transition-colors"
             >
-              <span className="text-center text-[13px] sm:text-[14px] text-gray-500">{item.id}</span>
-              <span className="text-[13px] sm:text-[14px] text-gray-800 pl-4 font-medium transition-colors hover:text-amber-600">
+              <span className="text-center text-[13px] sm:text-[14px] text-gray-500 dark:text-gray-400">{item.id}</span>
+              <span className="text-[13px] sm:text-[14px] text-gray-800 dark:text-gray-100 pl-4 font-medium transition-colors hover:text-amber-600">
                 {item.title}
               </span>
-              <span className="text-center text-[13px] sm:text-[14px] text-gray-500">{item.date}</span>
+              <span className="text-center text-[13px] sm:text-[14px] text-gray-500 dark:text-gray-400">{item.date}</span>
             </Link>
           ))}
 
           {paginatedItems.length === 0 && (
-            <div className="py-16 text-center text-gray-400 text-[14px]">
+            <div className="py-16 text-center text-gray-400 dark:text-gray-500 text-[14px]">
               등록된 주보 게시글이 없습니다.
             </div>
           )}
@@ -117,7 +117,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
               <button
                 onClick={() => setCurrentPage(1)}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
                 aria-label="첫 페이지"
               >
                 <ChevronsLeft className="w-4 h-4" />
@@ -125,7 +125,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
               <button
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
                 aria-label="이전 페이지"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -138,7 +138,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
                   className={`w-8 h-8 flex items-center justify-center text-[14px] cursor-pointer transition-colors ${
                     currentPage === page
                       ? "text-[#fcaa4c] font-bold"
-                      : "text-gray-500 hover:text-gray-700"
+                      : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
                   }`}
                 >
                   {page}
@@ -148,7 +148,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
               <button
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
                 aria-label="다음 페이지"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -156,7 +156,7 @@ export default function BulletinContent({ initialDates = [] }: BulletinContentPr
               <button
                 onClick={() => setCurrentPage(totalPages)}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-gray-700 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
                 aria-label="마지막 페이지"
               >
                 <ChevronsRight className="w-4 h-4" />

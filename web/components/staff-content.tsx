@@ -32,9 +32,9 @@ function StaffCard({ staff }: { staff: typeof staffData[0] }) {
       {/* 컨테이너 - 상하 여백으로 사진 오버랩 공간 확보 */}
       <div className="relative py-6 md:py-8">
         {/* 회색 배경 박스 - 전체 너비의 약 50% */}
-        <div className="bg-gray-100 w-full md:w-[80%] min-h-[260px] md:min-h-[320px] p-6 md:p-10 flex flex-col justify-start">
+        <div className="bg-gray-100 dark:bg-neutral-800 w-full md:w-[80%] min-h-[260px] md:min-h-[320px] p-6 md:p-10 flex flex-col justify-start">
           {/* 이름 */}
-          <h2 className="text-[22px] md:text-[26px] font-bold text-gray-800 mb-2">
+          <h2 className="text-[22px] md:text-[26px] font-bold text-gray-800 dark:text-gray-100 mb-2">
             {staff.name}
           </h2>
           
@@ -45,12 +45,12 @@ function StaffCard({ staff }: { staff: typeof staffData[0] }) {
           {staff.verse.length > 0 && (
             <div className="w-full md:max-w-[52%]">
               {staff.verse.map((line, idx) => (
-                <p key={idx} className="text-[14px] md:text-[16px] text-gray-600 leading-relaxed">
+                <p key={idx} className="text-[14px] md:text-[16px] text-gray-600 dark:text-gray-300 leading-relaxed">
                   {line}
                 </p>
               ))}
               {staff.verseRef && (
-                <p className="text-[15px] md:text-[17px] text-gray-700 font-medium mt-4 md:text-right">
+                <p className="text-[15px] md:text-[17px] text-gray-700 dark:text-gray-200 font-medium mt-4 md:text-right">
                   {staff.verseRef}
                 </p>
               )}
@@ -69,8 +69,8 @@ function StaffCard({ staff }: { staff: typeof staffData[0] }) {
               sizes="(max-width: 768px) 100vw, 420px"
             />
           ) : (
-            <div className="absolute inset-0 bg-gray-200 flex items-center justify-center border-2 border-dashed border-gray-300">
-              <div className="text-center text-gray-400">
+            <div className="absolute inset-0 bg-gray-200 dark:bg-neutral-700 flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-neutral-600">
+              <div className="text-center text-gray-400 dark:text-gray-500">
                 <p className="text-lg mb-1">사진 영역</p>
                 <p className="text-sm">(이미지 추가 예정)</p>
               </div>

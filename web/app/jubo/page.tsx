@@ -59,7 +59,7 @@ export default async function BulletinPage() {
   return (
     <div className="min-h-screen flex flex-col font-sans">
       <Header />
-      <main className="flex-1 bg-white">
+      <main className="flex-1 bg-white dark:bg-neutral-900">
         <BulletinContent initialDates={dates} />
       </main>
       <Footer />

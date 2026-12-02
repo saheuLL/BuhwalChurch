@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronDown } from "lucide-react"
+import ThemeToggle from "@/components/theme-toggle"
 
 type SubMenuItem = {
   label: string
@@ -65,7 +66,7 @@ function isMenuActive(pathname: string, item: MenuItem) {
 }
 
 const activeLinkClass = "text-[#fcaa4c]"
-const inactiveLinkClass = "text-gray-800 hover:text-[#fcaa4c]"
+const inactiveLinkClass = "text-gray-800 dark:text-gray-100 hover:text-[#fcaa4c]"
 
 export default function Header() {
   const pathname = usePathname()
@@ -73,7 +74,7 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   return (
-    <header className="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <header className="w-full bg-white dark:bg-neutral-800 sticky top-0 z-50 shadow-sm">
       <div className="max-w-[1200px] mx-auto flex items-center justify-between px-4 py-4">
         {/* Logo */}
         <Link href="/" className="relative block w-[180px] h-[60px] shrink-0">
@@ -122,13 +123,13 @@ export default function Header() {
                       isOpen ? "block" : "hidden group-hover:block"
                     }`}
                   >
-                    <div className="bg-white shadow-xl border border-gray-100 rounded-md py-1.5 min-w-[140px]">
+                    <div className="bg-white dark:bg-neutral-800 shadow-xl border border-gray-100 dark:border-neutral-600 rounded-md py-1.5 min-w-[140px]">
                       {item.subItems.map((subItem) => {
                         const subActive = isPathActive(pathname, subItem.href)
                         const className = `block w-full px-4 py-2.5 text-[14px] text-center font-medium transition-colors ${
                           subActive
                             ? "text-[#fcaa4c] bg-amber-50/60 font-bold"
-                            : "text-gray-700 hover:text-[#fcaa4c] hover:bg-gray-50"
+                            : "text-gray-700 dark:text-gray-200 hover:text-[#fcaa4c] hover:bg-gray-50 dark:hover:bg-neutral-700"
                         }`
 
                         if (!subItem.href) {
@@ -161,13 +162,17 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Spacer for balance */}
-        <div className="hidden md:block w-[180px]" />
+        {/* Theme toggle (desktop) */}
+        <div className="hidden md:flex w-[180px] justify-end">
+          <ThemeToggle />
+        </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile: theme toggle + menu button */}
+        <div className="md:hidden flex items-center gap-1">
+        <ThemeToggle />
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden text-gray-700 focus:outline-none"
+          className="text-gray-700 dark:text-gray-200 focus:outline-none"
           aria-label="메뉴 토글"
         >
           <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -178,11 +183,12 @@ export default function Header() {
             )}
           </svg>
         </button>
+        </div>
       </div>
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-lg md:hidden">
+        <div className="absolute top-full left-0 w-full bg-white dark:bg-neutral-800 border-t border-gray-100 dark:border-neutral-600 shadow-lg md:hidden">
           <nav className="flex flex-col p-5 gap-4">
             {menuItems.map((item) => (
               <div key={item.title} className="flex flex-col">
@@ -193,7 +199,7 @@ export default function Header() {
                     className={`text-[16px] font-medium py-1.5 transition-colors ${
                       isPathActive(pathname, item.href)
                         ? "text-[#fcaa4c] font-bold"
-                        : "text-gray-800 hover:text-[#fcaa4c]"
+                        : "text-gray-800 dark:text-gray-100 hover:text-[#fcaa4c]"
                     }`}
                   >
                     {item.title}
@@ -206,26 +212,35 @@ export default function Header() {
                       className={`text-[16px] font-semibold py-1.5 transition-colors ${
                         isMenuActive(pathname, item)
                           ? "text-[#fcaa4c] font-bold"
-                          : "text-gray-800 hover:text-[#fcaa4c]"
+                          : "text-gray-800 dark:text-gray-100 hover:text-[#fcaa4c]"
                       }`}
                     >
                       {item.title}
                     </Link>
                     <div className="pl-3 flex flex-col gap-2 border-l-2 border-amber-200">
-                      {item.subItems.map((subItem) => (
-                        <Link
-                          key={subItem.label}
-                          href={subItem.href || "#"}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className={`text-[15px] py-1 transition-colors ${
-                            isPathActive(pathname, subItem.href)
-                              ? "text-[#fcaa4c] font-bold"
-                              : "text-gray-600 hover:text-[#fcaa4c]"
-                          }`}
-                        >
-                          {subItem.label}
-                        </Link>
-                      ))}
+                      {item.subItems.map((subItem) =>
+                        subItem.href ? (
+                          <Link
+                            key={subItem.label}
+                            href={subItem.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className={`text-[15px] py-1 transition-colors ${
+                              isPathActive(pathname, subItem.href)
+                                ? "text-[#fcaa4c] font-bold"
+                                : "text-gray-600 dark:text-gray-300 hover:text-[#fcaa4c]"
+                            }`}
+                          >
+                            {subItem.label}
+                          </Link>
+                        ) : (
+                          <span
+                            key={subItem.label}
+                            className="text-[15px] py-1 text-gray-400 cursor-not-allowed select-none"
+                          >
+                            {subItem.label}
+                          </span>
+                        )
+                      )}
                     </div>
                   </div>
                 )}

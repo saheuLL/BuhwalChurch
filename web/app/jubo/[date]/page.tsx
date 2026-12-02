@@ -142,27 +142,27 @@ export default async function JuboDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-gray-50">
+    <div className="min-h-screen flex flex-col font-sans bg-gray-50 dark:bg-neutral-800">
       <Header />
       <main className="flex-1 max-w-[900px] w-full mx-auto px-4 py-8">
         {/* 상단 네비게이션 */}
         <div className="mb-6">
-          <Link href="/jubo" className="inline-flex items-center gap-1 text-gray-600 hover:text-amber-600 transition-colors text-[14px]">
+          <Link href="/jubo" className="inline-flex items-center gap-1 text-gray-600 dark:text-gray-300 hover:text-amber-600 transition-colors text-[14px]">
             <ChevronLeft className="w-4 h-4" />
             주보 목록으로 돌아가기
           </Link>
         </div>
 
         {/* 주보 이미지 뷰어 카드 */}
-        <div className="bg-white p-6 sm:p-8 border border-gray-200 rounded-lg shadow-sm">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 border-b pb-4 mb-6 text-center">
+        <div className="bg-white dark:bg-neutral-900 p-6 sm:p-8 border border-gray-200 dark:border-neutral-700 rounded-lg shadow-sm">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-gray-100 border-b pb-4 mb-6 text-center">
             {titleStr}
           </h2>
 
           <div className="flex flex-col gap-6 items-center">
             {imageUrls.length > 0 ? (
               imageUrls.map((url, i) => (
-                <div key={i} className="w-full border border-gray-100 shadow-sm rounded overflow-hidden bg-gray-100">
+                <div key={i} className="w-full border border-gray-100 dark:border-neutral-700 shadow-sm rounded overflow-hidden bg-gray-100 dark:bg-neutral-800">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={url}
@@ -173,8 +173,8 @@ export default async function JuboDetailPage({ params }: PageProps) {
               ))
             ) : (
               <div className="py-24 text-center">
-                <p className="text-gray-500 mb-2">등록된 주보 이미지가 없거나 S3 자격 증명이 설정되지 않았습니다.</p>
-                <p className="text-[13px] text-gray-400">S3 버킷 내의 `jubo/{date}/` 디렉토리 경로에 이미지 파일이 있는지 확인해 주세요.</p>
+                <p className="text-gray-500 dark:text-gray-400 mb-2">등록된 주보 이미지가 없거나 S3 자격 증명이 설정되지 않았습니다.</p>
+                <p className="text-[13px] text-gray-400 dark:text-gray-500">S3 버킷 내의 `jubo/{date}/` 디렉토리 경로에 이미지 파일이 있는지 확인해 주세요.</p>
               </div>
             )}
           </div>
@@ -182,7 +182,7 @@ export default async function JuboDetailPage({ params }: PageProps) {
 
         {/* 하단 네비게이션 */}
         <div className="mt-8 text-center">
-          <Link href="/jubo" className="inline-flex items-center justify-center px-6 py-2.5 border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:text-amber-600 transition-colors text-[14px] font-medium shadow-sm">
+          <Link href="/jubo" className="inline-flex items-center justify-center px-6 py-2.5 border border-gray-300 dark:border-neutral-600 text-gray-700 dark:text-gray-200 bg-white dark:bg-neutral-900 hover:bg-gray-50 dark:hover:bg-neutral-700 hover:text-amber-600 transition-colors text-[14px] font-medium shadow-sm">
             목록보기
           </Link>
         </div>

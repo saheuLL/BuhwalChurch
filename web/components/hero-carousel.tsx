@@ -24,7 +24,7 @@ export default function HeroCarousel() {
 
   return (
     <section className="w-full max-w-[1200px] mx-auto px-0 md:px-4 pt-0 md:pt-4 pb-2 md:pb-6">
-      <div className="relative w-full aspect-[1920/800] md:rounded-2xl overflow-hidden shadow-none md:shadow-md bg-gray-100">
+      <div className="relative w-full aspect-[1920/800] md:rounded-2xl overflow-hidden shadow-none md:shadow-md bg-gray-100 dark:bg-neutral-800">
         {/* Slides */}
         <div className="relative w-full h-full">
           {slides.map((slide, index) => (

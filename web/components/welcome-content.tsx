@@ -26,16 +26,16 @@ export default function WelcomeContent() {
   ]
 
   return (
-    <div className="bg-white">
+    <div className="bg-white dark:bg-neutral-800">
       {/* 1. 환영 말씀 & 성경 구절 섹션 */}
-      <section className="pt-16 pb-12 px-4 bg-gradient-to-b from-amber-50/30 to-white">
+      <section className="pt-16 pb-12 px-4 bg-gradient-to-b from-amber-50/30 to-white dark:bg-none dark:bg-neutral-800">
         <div className="max-w-[1100px] mx-auto">
           {/* Bible Verse Quote */}
           <div className="flex items-start justify-center gap-3 md:gap-4 mb-2">
             {/* Left Quote Mark */}
             <span className="text-[#fcaa4c] text-[60px] md:text-[80px] leading-none font-serif select-none">"</span>
             
-            <p className="text-center text-[20px] sm:text-[24px] md:text-[26px] text-gray-800 leading-relaxed font-bold pt-4 md:pt-6 max-w-[720px]">
+            <p className="text-center text-[20px] sm:text-[24px] md:text-[26px] text-gray-800 dark:text-gray-100 leading-relaxed font-bold pt-4 md:pt-6 max-w-[720px]">
               수고하고 무거운 짐 진 자들아 다 내게로 오라 <br />
               내가 너희를 쉬게 하리라
             </p>
@@ -61,7 +61,7 @@ export default function WelcomeContent() {
                 <div className="absolute -bottom-3 -right-3 w-8 h-8 border-r-4 border-b-4 border-gray-400" />
                 
                 <div className="py-6 px-4">
-                  <h1 className="text-[26px] sm:text-[30px] md:text-[32px] font-bold text-gray-800 leading-snug">
+                  <h1 className="text-[26px] sm:text-[30px] md:text-[32px] font-bold text-gray-800 dark:text-gray-100 leading-snug">
                     부활교회 홈페이지에<br />
                     방문해 주신<br />
                     여러분을 환영합니다!
@@ -70,8 +70,8 @@ export default function WelcomeContent() {
               </div>
 
               {/* Church Introduction Box */}
-              <div className="border-l-4 border-[#fcaa4c] pl-6 py-4 bg-amber-50/20 rounded-r-lg">
-                <p className="text-[16px] sm:text-[18px] text-gray-700 leading-relaxed">
+              <div className="border-l-4 border-[#fcaa4c] pl-6 py-4 bg-amber-50/20 dark:bg-neutral-800 rounded-r-lg">
+                <p className="text-[16px] sm:text-[18px] text-gray-700 dark:text-gray-200 leading-relaxed">
                   경기도 의정부시 신곡2동에<br />
                   위치해 있는 부활교회는<br />
                   2007년에 처음 개척하여<br />
@@ -85,7 +85,7 @@ export default function WelcomeContent() {
 
             {/* Right Column - Church Photo */}
             <div className="flex-1 w-full max-w-[500px] lg:max-w-none">
-              <div className="relative w-full aspect-[4/3] sm:aspect-[4/3.5] rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+              <div className="relative w-full aspect-[4/3] sm:aspect-[4/3.5] rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-neutral-700">
                 <Image
                   src="/church.jpg"
                   alt="부활교회 건물"
@@ -102,7 +102,7 @@ export default function WelcomeContent() {
 
       {/* 구분선 */}
       <div className="max-w-[1100px] mx-auto px-4">
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent dark:via-neutral-600" />
       </div>
 
       {/* 2. 표어 섹션 */}
@@ -112,7 +112,7 @@ export default function WelcomeContent() {
             {/* 왼쪽: 표어 텍스트 */}
             <div className="w-full md:w-[320px] flex-shrink-0">
               <div className="border-t-4 border-[#fcaa4c] w-16 mb-4" />
-              <p className="text-[17px] md:text-[18px] font-medium text-gray-600 mb-1">
+              <p className="text-[17px] md:text-[18px] font-medium text-gray-600 dark:text-gray-300 mb-1">
                 2026년도 부활교회 표어
               </p>
               <h2 className="text-[28px] md:text-[32px] font-bold text-[#fcaa4c] leading-tight">
@@ -125,7 +125,7 @@ export default function WelcomeContent() {
 
             {/* 오른쪽: 표어 이미지 */}
             <div className="w-full flex justify-center md:justify-end md:flex-1">
-              <div className="relative w-full max-w-[500px] h-[300px] sm:h-[350px] rounded-xl overflow-hidden shadow-md border border-gray-100">
+              <div className="relative w-full max-w-[500px] h-[300px] sm:h-[350px] rounded-xl overflow-hidden shadow-md border border-gray-100 dark:border-neutral-700">
                 <Image
                   src="/Slogan.png"
                   alt="2026년도 부활교회 표어"
@@ -140,14 +140,14 @@ export default function WelcomeContent() {
       </section>
 
       {/* 3. 부활교회는 (포스트잇 스타일) 섹션 */}
-      <section className="py-14 px-4 bg-gradient-to-b from-amber-50/40 via-amber-50/20 to-white">
+      <section className="py-14 px-4 bg-gradient-to-b from-amber-50/40 via-amber-50/20 to-white dark:bg-none dark:bg-neutral-800">
         <div className="max-w-[900px] mx-auto">
           {/* 타이틀 헤더 */}
           <div className="mb-8">
             <span className="text-[#fcaa4c] font-bold text-sm tracking-wider uppercase">
               Our Vision
             </span>
-            <h2 className="text-[28px] md:text-[34px] font-extrabold text-gray-800 mt-1">
+            <h2 className="text-[28px] md:text-[34px] font-extrabold text-gray-800 dark:text-gray-100 mt-1">
               부활교회는
             </h2>
             <div className="w-14 h-1.5 bg-[#fcaa4c] rounded-full mt-2" />
@@ -158,17 +158,17 @@ export default function WelcomeContent() {
             {identityList.map((text, idx) => (
               <div
                 key={idx}
-                className="relative group bg-amber-100/60 hover:bg-amber-100/80 backdrop-blur-md border-l-[6px] border-[#fcaa4c] rounded-r-2xl p-5 md:p-6 shadow-[0_4px_16px_-4px_rgba(252,170,76,0.18)] hover:shadow-[0_8px_24px_-4px_rgba(252,170,76,0.28)] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-between"
+                className="relative group bg-amber-100/60 hover:bg-amber-100/80 dark:bg-neutral-800 dark:hover:bg-neutral-800 backdrop-blur-md border-l-[6px] border-[#fcaa4c] rounded-r-2xl p-5 md:p-6 shadow-[0_4px_16px_-4px_rgba(252,170,76,0.18)] hover:shadow-[0_8px_24px_-4px_rgba(252,170,76,0.28)] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-between"
               >
                 {/* 상단 반투명 테이프 느낌 장식 (포스트잇 디테일) */}
-                <div className="absolute -top-2 left-6 w-12 h-4 bg-white/70 backdrop-blur-sm border border-amber-200/50 rounded-sm shadow-xs transform -rotate-1 pointer-events-none" />
+                <div className="absolute -top-2 left-6 w-12 h-4 bg-white/70 dark:bg-neutral-700 backdrop-blur-sm border border-amber-200/50 rounded-sm shadow-xs transform -rotate-1 pointer-events-none" />
 
                 <div className="flex items-center gap-4">
                   {/* 글머리 포인트 핀 / 불릿 */}
                   <div className="w-3 h-3 rounded-full bg-[#fcaa4c] shadow-xs group-hover:scale-125 transition-transform duration-200 shrink-0" />
                   
                   {/* 본문 텍스트 */}
-                  <p className="text-[18px] md:text-[21px] font-bold text-gray-800 tracking-tight">
+                  <p className="text-[18px] md:text-[21px] font-bold text-gray-800 dark:text-gray-100 tracking-tight">
                     {text}
                   </p>
                 </div>
@@ -193,19 +193,19 @@ export default function WelcomeContent() {
             <span className="text-[#fcaa4c] font-bold text-sm tracking-wider uppercase">
               Core Values
             </span>
-            <h2 className="text-[24px] md:text-[28px] font-bold text-gray-800 mt-1">
+            <h2 className="text-[24px] md:text-[28px] font-bold text-gray-800 dark:text-gray-100 mt-1">
               부활교회 성도의 네가지 영적가치
             </h2>
           </div>
-          <div className="w-full h-px bg-gray-200 mb-10" />
+          <div className="w-full h-px bg-gray-200 dark:bg-neutral-700 mb-10" />
 
           {/* 가치 리스트 */}
           <div className="flex flex-col gap-4">
             {values.map((value, index) => (
               <div key={value.number} className="flex items-center group">
                 {/* 번호 원 */}
-                <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white border-4 border-gray-200 group-hover:border-[#fcaa4c]/50 transition-colors flex items-center justify-center flex-shrink-0 z-10 shadow-sm">
-                  <span className="text-[24px] md:text-[28px] font-bold text-gray-700">
+                <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white dark:bg-neutral-800 border-4 border-gray-200 dark:border-neutral-700 group-hover:border-[#fcaa4c]/50 transition-colors flex items-center justify-center flex-shrink-0 z-10 shadow-sm">
+                  <span className="text-[24px] md:text-[28px] font-bold text-gray-700 dark:text-gray-200">
                     {value.number}
                   </span>
                 </div>

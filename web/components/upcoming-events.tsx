@@ -14,14 +14,15 @@ interface EventItem {
 const eventsData: EventItem[] = [ 
   {
   id: 1,
-  title: ["2026", "스룹바벨기도회"],
-  details: ["11월 1일(주일) ~ 30일(월)", "새벽 정오 저녁", "슥 4:7"]  
+  title: ["크리스마스 이브", "성탄 축제"],
+  details: ["12월 20일(주일)", "저녁 시간 추후 공지"]  
 },
-{
+  {
   id: 2,
-  title: ["총력전도 및", "추수감사주일"],
-  details: ["11월 29일(주일)", "온가족초청", "" ]  
-}
+  title: ["", "성탄절 예배"],
+  details: ["12월 25일(금)", "오전 10시 40분",]  
+},
+
 
   // 일정 추가 예시:
   // {
@@ -41,12 +42,12 @@ function EventCard({ event, totalCount }: { event: EventItem; totalCount: number
   return (
     <div className="text-center flex-1 min-w-0 px-2">
       {event.title.map((line, idx) => (
-        <h3 key={idx} className={`${titleSize} font-bold text-gray-800 ${idx === event.title.length - 1 ? "mb-2 sm:mb-4" : "mb-1"}`}>
+        <h3 key={idx} className={`${titleSize} font-bold text-gray-800 dark:text-gray-100 ${idx === event.title.length - 1 ? "mb-2 sm:mb-4" : "mb-1"}`}>
           {line}
         </h3>
       ))}
       {event.details.map((detail, idx) => (
-        <p key={idx} className={`${detailSize} text-gray-600 mb-1`}>
+        <p key={idx} className={`${detailSize} text-gray-600 dark:text-gray-300 mb-1`}>
           {detail}
         </p>
       ))}
@@ -66,18 +67,18 @@ function EventCard({ event, totalCount }: { event: EventItem; totalCount: number
 
 export default function UpcomingEvents() {
   return (
-    <section className="py-12 sm:py-16 bg-white">
+    <section className="py-12 sm:py-16 bg-white dark:bg-neutral-900">
       <div className="max-w-[1200px] mx-auto px-4">
         {/* Section Title */}
-        <h2 className="text-[20px] sm:text-[25px] font-bold text-center text-gray-800 mb-4">
+        <h2 className="text-[20px] sm:text-[25px] font-bold text-center text-gray-800 dark:text-gray-100 mb-4">
           다가오는 일정
         </h2>
 
         {/* Divider */}
         <div className="flex items-center justify-center gap-4 mb-8 sm:mb-12">
-          <div className="w-16 sm:w-20 h-px bg-gray-300" />
+          <div className="w-16 sm:w-20 h-px bg-gray-300 dark:bg-neutral-700" />
           <X className="w-4 h-4 text-gray-400" />
-          <div className="w-16 sm:w-20 h-px bg-gray-300" />
+          <div className="w-16 sm:w-20 h-px bg-gray-300 dark:bg-neutral-700" />
         </div>
 
         {/* Events - 항상 가로 배열 (flex), 모바일에서도 유지 */}

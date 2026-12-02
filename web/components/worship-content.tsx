@@ -18,22 +18,22 @@ const leftServices = [
     return (
       <div className="mb-7">
         <div className="flex justify-between items-start gap-5 mb-1.5">
-          <h3 className="text-[19px] sm:text-[21px] font-bold text-gray-800 leading-snug">{service.name}</h3>
-          <span className="text-[17px] sm:text-[19px] text-gray-600 whitespace-nowrap shrink-0 leading-snug">{service.time}</span>
+          <h3 className="text-[19px] sm:text-[21px] font-bold text-gray-800 dark:text-gray-100 leading-snug">{service.name}</h3>
+          <span className="text-[17px] sm:text-[19px] text-gray-600 dark:text-gray-300 whitespace-nowrap shrink-0 leading-snug">{service.time}</span>
         </div>
-        <p className="text-[14px] sm:text-[15px] text-gray-500 mb-4 leading-relaxed">{service.location}</p>
-        <div className="w-full h-px bg-gray-300" />
+        <p className="text-[14px] sm:text-[15px] text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">{service.location}</p>
+        <div className="w-full h-px bg-gray-300 dark:bg-neutral-600" />
       </div>
     )
   }
   
   export default function WorshipContent() {
     return (
-      <section className="py-12 sm:py-16 bg-white">
+      <section className="py-12 sm:py-16 bg-white dark:bg-neutral-900">
         <div className="max-w-[900px] mx-auto px-4 sm:px-8">
           {/* Title */}
           <div className="text-center mb-10 sm:mb-14">
-            <h1 className="text-[26px] sm:text-[30px] font-bold text-gray-800 inline-block relative leading-tight">
+            <h1 className="text-[26px] sm:text-[30px] font-bold text-gray-800 dark:text-gray-100 inline-block relative leading-tight">
               예배시간 안내
               <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-[#fcaa4c]" />
             </h1>
@@ -59,10 +59,10 @@ const leftServices = [
           {/* Notice Section — accent border matches page highlight color */}
           <div className="mt-12 sm:mt-16 pt-9 border-t border-[#fcaa4c]">
             <div className="text-center space-y-3">
-              <p className="text-[14px] sm:text-[16px] text-black leading-relaxed">
+              <p className="text-[14px] sm:text-[16px] text-black dark:text-gray-100 leading-relaxed">
                 *예배 시간 30분 전에 오셔서 기도로 준비하시고 찬양으로 하나님께 영광을 돌리시길 바랍니다
               </p>
-              <p className="text-[14px] sm:text-[16px] text-black leading-relaxed">
+              <p className="text-[14px] sm:text-[16px] text-black dark:text-gray-100 leading-relaxed">
                 *예배시간동안 휴대폰 소리를 꺼주시면 더욱 은혜롭습니다
               </p>              
             </div>

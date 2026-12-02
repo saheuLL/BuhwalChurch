@@ -4,7 +4,7 @@ import WorshipContent from "@/components/worship-content"
 
 export default function WorshipPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-neutral-900">
       <Header />
       <main className="flex-1">
         <WorshipContent />

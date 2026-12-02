@@ -35,7 +35,7 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
   const paginatedItems = filteredItems.slice(startIndex, startIndex + itemsPerPage)
 
   return (
-    <section className="py-8 sm:py-12 bg-white">
+    <section className="py-8 sm:py-12 bg-white dark:bg-neutral-900">
       <div className="max-w-[1200px] mx-auto px-4">
         {/* 검색 영역 */}
         <div className="flex justify-end items-center gap-2 mb-8">
@@ -47,10 +47,10 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
                 setSearchQuery(e.target.value)
                 setCurrentPage(1) // 검색 시 1페이지로 리셋
               }}
-              className="h-10 w-[240px] sm:w-[320px] px-4 pr-10 border border-gray-300 rounded text-[14px] focus:outline-none focus:border-amber-500 transition-colors"
+              className="h-10 w-[240px] sm:w-[320px] px-4 pr-10 border border-gray-300 dark:border-neutral-600 rounded text-[14px] focus:outline-none focus:border-amber-500 transition-colors"
               placeholder="찬양 제목을 입력하세요"
             />
-            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-amber-500 transition-colors">
+            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-amber-500 transition-colors">
               <Search className="w-4 h-4" />
             </button>
           </div>
@@ -63,10 +63,10 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
               <Link
                 key={item.id}
                 href={`/praise/${encodeURIComponent(item.title)}`}
-                className="group flex flex-col bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-md hover:border-amber-400 transition-all duration-300"
+                className="group flex flex-col bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-700 rounded-lg overflow-hidden hover:shadow-md hover:border-amber-400 transition-all duration-300"
               >
                 {/* 썸네일 영역 */}
-                <div className="relative aspect-[4/3] w-full bg-gray-50 overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-gray-50 dark:bg-neutral-800 overflow-hidden">
                   <Image
                     src={item.thumbnailUrl}
                     alt={item.title}
@@ -82,7 +82,7 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
                 </div>
                 {/* 텍스트 영역 */}
                 <div className="p-4 flex-1 flex flex-col justify-between">
-                  <h3 className="text-[16px] font-bold text-gray-800 line-clamp-2 group-hover:text-amber-600 transition-colors">
+                  <h3 className="text-[16px] font-bold text-gray-800 dark:text-gray-100 line-clamp-2 group-hover:text-amber-600 transition-colors">
                     {item.title}
                   </h3>
                 </div>
@@ -90,8 +90,8 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
             ))}
           </div>
         ) : (
-          <div className="py-24 text-center border-t border-b border-gray-100">
-            <p className="text-gray-400 text-[15px]">등록된 찬양 게시글이 없습니다.</p>
+          <div className="py-24 text-center border-t border-b border-gray-100 dark:border-neutral-700">
+            <p className="text-gray-400 dark:text-gray-500 text-[15px]">등록된 찬양 게시글이 없습니다.</p>
           </div>
         )}
 
@@ -102,7 +102,7 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
               <button
                 onClick={() => setCurrentPage(1)}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-amber-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-amber-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 aria-label="첫 페이지"
               >
                 <ChevronsLeft className="w-4 h-4" />
@@ -110,7 +110,7 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
               <button
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-amber-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-amber-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 aria-label="이전 페이지"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -123,7 +123,7 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
                   className={`w-8 h-8 flex items-center justify-center rounded text-[14px] font-medium transition-colors ${
                     currentPage === page
                       ? "text-[#fcaa4c] bg-amber-50/50 font-bold"
-                      : "text-gray-500 hover:text-amber-500"
+                      : "text-gray-500 dark:text-gray-400 hover:text-amber-500"
                   }`}
                 >
                   {page}
@@ -133,7 +133,7 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
               <button
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-amber-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-amber-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 aria-label="다음 페이지"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -141,7 +141,7 @@ export default function PraiseContent({ initialPraiseData = [] }: PraiseContentP
               <button
                 onClick={() => setCurrentPage(totalPages)}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-amber-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-amber-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 aria-label="마지막 페이지"
               >
                 <ChevronsRight className="w-4 h-4" />

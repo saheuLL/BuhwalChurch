@@ -126,13 +126,13 @@ export default async function PraiseListPage() {
   const praiseList = await getPraiseList()
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-gray-50">
+    <div className="min-h-screen flex flex-col font-sans bg-gray-50 dark:bg-neutral-800">
       <Header />
-      <main className="flex-1 bg-white">
+      <main className="flex-1 bg-white dark:bg-neutral-900">
         {/* 히어로 타이틀 배너 */}
-        <div className="bg-gray-50 py-10 border-b border-gray-100">
+        <div className="bg-gray-50 dark:bg-neutral-800 py-10 border-b border-gray-100 dark:border-neutral-700">
           <div className="max-w-[1200px] mx-auto px-4 text-center">
-            <h1 className="text-[26px] sm:text-[30px] font-bold text-gray-800 inline-block relative leading-tight">
+            <h1 className="text-[26px] sm:text-[30px] font-bold text-gray-800 dark:text-gray-100 inline-block relative leading-tight">
               부활 찬양
               <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-[#fcaa4c]" />
             </h1>            
