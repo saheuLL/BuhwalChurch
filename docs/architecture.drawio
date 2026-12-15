@@ -1,0 +1,309 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T12:55:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="buhwal-arch-overview" name="전체 시스템 아키텍처">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="부활교회 웹사이트 시스템 아키텍처&#xa;AWS S3 + CloudFront 정적 호스팅 · Terraform IaC · GitHub Actions CI/CD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1360" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE A: USER & EXTERNAL ==================== -->
+        <mxCell id="zone_user" value="사용자 &amp; 외부 서비스" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#334155;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="95" width="250" height="385" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user_browser" value="👤 사용자 브라우저&#xa;www.buhwalch.kr&#xa;buhwalch.kr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E293B;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="140" width="200" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gabia_dns" value="🌐 Gabia DNS&#xa;도메인 관리 / DNS 조회&#xa;(www · apex 매핑)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="65" y="255" width="200" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="naver_ext" value="🗺️ 외부 서비스 (클라이언트)&#xa;• Naver Cloud Maps (오시는 길)&#xa;• Naver Analytics (방문 통계)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#22C55E;strokeWidth=1.5;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="65" y="370" width="200" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE B: AWS CLOUD ==================== -->
+        <mxCell id="zone_aws" value="☁️ AWS Cloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF7;strokeColor=#FF9900;strokeWidth=2;fontColor=#B45309;fontSize=14;fontStyle=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="350" y="95" width="1050" height="385" as="geometry" />
+        </mxCell>
+
+        <!-- Subzone B1: Global / Edge (us-east-1) -->
+        <mxCell id="zone_edge" value="Global Edge / us-east-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=1.5;dashed=1;fontColor=#5B21B6;fontSize=12;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="375" y="135" width="490" height="325" as="geometry" />
+        </mxCell>
+
+        <mxCell id="aws_cf" value="Amazon CloudFront&#xa;CDN · HTTPS 리다이렉트 · TLS 1.2+&#xa;CachingOptimized · 403/404 → /404.html" style="sketch=0;outlineConnect=0;fontColor=#1E293B;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;" vertex="1" parent="1">
+          <mxGeometry x="455" y="175" width="68" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="aws_cf_fn" value="⚡ CloudFront Function&#xa;(viewer-request)&#xa;URL Rewrite&#xa;/ → /index.html&#xa;/location → /location.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#3B0764;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="665" y="165" width="180" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="aws_acm" value="AWS ACM 인증서&#xa;us-east-1 (버지니아 북부)&#xa;DNS 검증 (www · apex)" style="sketch=0;outlineConnect=0;fontColor=#1E293B;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.certificate_manager;" vertex="1" parent="1">
+          <mxGeometry x="455" y="330" width="68" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Subzone B2: ap-northeast-2 (Seoul) -->
+        <mxCell id="zone_seoul" value="ap-northeast-2 (Seoul)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;dashed=1;fontColor=#166534;fontSize=12;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="135" width="460" height="325" as="geometry" />
+        </mxCell>
+
+        <mxCell id="aws_oac" value="🔐 OAC (SigV4)&#xa;signing: always&#xa;배포 ARN 조건 검증" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="935" y="182" width="140" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="aws_s3" value="Amazon S3 (Private)&#xa;buhwalch-bucket&#xa;퍼블릭 액세스 4종 차단" style="sketch=0;outlineConnect=0;fontColor=#1E293B;gradientColor=none;fillColor=#3F8624;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="175" width="68" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_contents" value="📦 S3 버킷 구성 &amp; 정책&#xa;• 정적 빌드 산출물: HTML · 이미지 (no-cache) / _next/static (immutable 1년)&#xa;• 별도 업로드 폴더: jubo-images/ (주보) · praise-images/ (찬양)&#xa;• Bucket Policy: cloudfront.amazonaws.com (AWS:SourceArn 일치 시 GetObject)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1.2;fontColor=#1E293B;fontSize=10.5;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="935" y="330" width="420" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE C: DEV & TERRAFORM ==================== -->
+        <mxCell id="zone_dev" value="개발 &amp; Terraform IaC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=1.5;fontColor=#6B21A8;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="545" width="360" height="315" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dev_user" value="💻 개발자 / 관리자" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E22CE;strokeWidth=1.5;fontColor=#1E293B;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="600" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="github_repo" value="🐙 GitHub Repo&#xa;saheuLL/BuhwalChurch&#xa;web/ · infra/ · .github/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="595" width="150" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="terraform_box" value="🏗️ Terraform IaC (infra/main.tf)&#xa;S3 · Public Access Block · Bucket Policy&#xa;CloudFront · OAC · Function · ACM (us-east-1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#3B0764;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="740" width="320" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ZONE D: GITHUB ACTIONS CI/CD ==================== -->
+        <mxCell id="zone_cicd" value="🔁 GitHub Actions CI/CD (.github/workflows/s3Automation.yml)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1D4ED8;fontSize=13;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="545" width="960" height="315" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci_install" value="1. Setup &amp; Install&#xa;Node 24 · npm cache&#xa;npm install (web/)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="465" y="615" width="165" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci_build" value="2. Next.js Build&#xa;Static Export (web/out)&#xa;빌드 시 S3 주보·찬양&#xa;폴더 목록 조회 (@aws-sdk)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="610" width="190" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci_sync" value="3. AWS 인증 &amp; S3 Sync&#xa;• HTML·이미지: no-cache&#xa;• _next/static: immutable 1년&#xa;• jubo·praise 폴더 제외 (--delete)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="605" width="225" height="95" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci_invalidate" value="4. CloudFront&#xa;Invalidation&#xa;--paths &quot;/*&quot;&#xa;(CDN 캐시 즉시 갱신)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="610" width="205" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ci_secrets" value="🔐 GitHub Secrets:  AWS_ACCESS_KEY_ID  |  AWS_SECRET_ACCESS_KEY  |  CLOUDFRONT_DISTRIBUTION_ID  |  CLOUDFRONT_DOMAIN  |  NEXT_PUBLIC_NAVER_MAP_CLIENT_ID" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1;fontColor=#1E3A8A;fontSize=10.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="465" y="765" width="905" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EDGES: RUNTIME ==================== -->
+        <!-- User -> DNS -->
+        <mxCell id="e_user_dns" value="1. DNS 조회" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.5;dashed=1;fontColor=#475569;fontSize=10.5;" edge="1" parent="1" source="user_browser" target="gabia_dns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User -> Naver External -->
+        <mxCell id="e_user_naver" value="지도·통계 로드" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22C55E;strokeWidth=1.5;dashed=1;fontColor=#15803D;fontSize=10;" edge="1" parent="1" source="user_browser" target="naver_ext">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="176" />
+              <mxPoint x="50" y="411" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- User -> CloudFront -->
+        <mxCell id="e_user_cf" value="2. HTTPS 요청" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;fontColor=#1D4ED8;fontSize=11;fontStyle=1;" edge="1" parent="1" source="user_browser" target="aws_cf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="176" />
+              <mxPoint x="320" y="209" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CloudFront <-> CloudFront Function -->
+        <mxCell id="e_cf_fn" value="3. URI 변환&#xa;(캐시 조회 전)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontColor=#5B21B6;fontSize=10.5;" edge="1" parent="1" source="aws_cf" target="aws_cf_fn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ACM -> CloudFront -->
+        <mxCell id="e_acm_cf" value="TLS 인증서" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.5;dashed=1;fontColor=#B91C1C;fontSize=10.5;" edge="1" parent="1" source="aws_acm" target="aws_cf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CloudFront -> OAC (Cache Miss) -->
+        <mxCell id="e_cf_oac" value="4. 캐시 미스 시 오리진 요청" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;fontColor=#B45309;fontSize=10.5;fontStyle=1;" edge="1" parent="1" source="aws_cf" target="aws_oac">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="295" />
+              <mxPoint x="890" y="295" />
+              <mxPoint x="890" y="215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- OAC -> S3 -->
+        <mxCell id="e_oac_s3" value="SigV4 서명&#xa;GetObject" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;fontColor=#15803D;fontSize=10.5;fontStyle=1;" edge="1" parent="1" source="aws_oac" target="aws_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EDGES: DEV / IAC / CI-CD ==================== -->
+        <!-- Dev -> GitHub -->
+        <mxCell id="e_dev_gh" value="git push" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.8;fontColor=#1E293B;fontSize=10.5;fontStyle=1;" edge="1" parent="1" source="dev_user" target="github_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Dev -> Terraform -->
+        <mxCell id="e_dev_tf" value="terraform apply" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#5B21B6;fontSize=10.5;" edge="1" parent="1" source="dev_user" target="terraform_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Terraform -> AWS Cloud -->
+        <mxCell id="e_tf_aws" value="AWS 리소스 프로비저닝" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.8;dashed=1;fontColor=#7E22CE;fontSize=10.5;fontStyle=1;" edge="1" parent="1" source="terraform_box" target="zone_aws">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="782" />
+              <mxPoint x="420" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- GitHub -> CI Step 1 -->
+        <mxCell id="e_gh_ci" value="main push / PR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;fontColor=#1D4ED8;fontSize=10.5;fontStyle=1;" edge="1" parent="1" source="github_repo" target="ci_install">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CI Steps -->
+        <mxCell id="e_ci_12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="1" source="ci_install" target="ci_build">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ci_23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="1" source="ci_build" target="ci_sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ci_34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="1" source="ci_sync" target="ci_invalidate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CI Build -> S3 (ListObjects at build time) -->
+        <mxCell id="e_build_s3" value="빌드 시 S3 목록 조회 (주보·찬양)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.5;dashed=1;fontColor=#0369A1;fontSize=10.5;" edge="1" parent="1" source="ci_build" target="s3_contents">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="510" />
+              <mxPoint x="1020" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CI Sync -> S3 -->
+        <mxCell id="e_sync_s3" value="정적 파일 업로드 (S3 sync)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;fontColor=#15803D;fontSize=10.5;fontStyle=1;" edge="1" parent="1" source="ci_sync" target="s3_contents">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1145" y="520" />
+              <mxPoint x="1145" y="435" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CI Invalidation -> CloudFront -->
+        <mxCell id="e_inv_cf" value="캐시 무효화 (/*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2;fontColor=#5B21B6;fontSize=10.5;fontStyle=1;" edge="1" parent="1" source="ci_invalidate" target="aws_cf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1268" y="495" />
+              <mxPoint x="575" y="495" />
+              <mxPoint x="575" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="buhwal-cicd-detail" name="CI-CD 파이프라인 상세">
+    <mxGraphModel dx="1422" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="p2_title" value="GitHub Actions CI/CD 파이프라인 (.github/workflows/s3Automation.yml)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="1320" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_trigger" value="💻 Trigger&#xa;push / pull_request&#xa;(main 브랜치)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;fontColor=#0F172A;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="135" width="150" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_install" value="📦 npm install&#xa;Node.js 24.x&#xa;npm cache&#xa;(web/)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="135" width="150" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_build" value="🔨 next build&#xa;Static Export (out/)&#xa;S3 주보·찬양 조회&#xa;Naver Map Key 주입" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="135" width="175" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_auth" value="🔐 AWS 인증&#xa;configure-aws-&#xa;credentials@v4&#xa;(ap-northeast-2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#78350F;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="635" y="135" width="155" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_sync1" value="⬆️ S3 Sync (1)&#xa;HTML · 이미지&#xa;no-cache&#xa;jubo·praise·_next 제외" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=11.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="135" width="175" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_sync2" value="⬆️ S3 Sync (2)&#xa;_next/static/*&#xa;public, max-age=1년&#xa;immutable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=11.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="135" width="160" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_inv" value="♻️ CloudFront&#xa;Invalidation&#xa;--paths &quot;/*&quot;&#xa;배포 완료 ✅" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontColor=#3B0764;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="135" width="150" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- S3 Read Note under Build -->
+        <mxCell id="p2_s3_read" value="Amazon S3 (buhwalch-bucket)&#xa;jubo-images/ · praise-images/ 목록 조회" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=1.5;dashed=1;fontColor=#065F46;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="395" y="290" width="225" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Cache Strategy Box -->
+        <mxCell id="p2_cache_note" value="⚡ 캐시 전략 요약&#xa;• HTML / 일반 이미지: Cache-Control: no-cache → 같은 파일명 교체 시 브라우저 재검증(304/200)&#xa;• _next/static/*: Cache-Control: public, max-age=31536000, immutable → 해시 파일명으로 1년 장기 캐시&#xa;• --exclude &quot;jubo-images/*&quot; --exclude &quot;praise-images/*&quot; → 별도 업로드 이미지 보호" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#334155;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="680" y="275" width="715" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="p2_e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;strokeWidth=2;" edge="1" parent="1" source="p2_trigger" target="p2_install">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="1" source="p2_install" target="p2_build">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;" edge="1" parent="1" source="p2_build" target="p2_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2;" edge="1" parent="1" source="p2_auth" target="p2_sync1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16A34A;strokeWidth=2;" edge="1" parent="1" source="p2_sync1" target="p2_sync2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=2;" edge="1" parent="1" source="p2_sync2" target="p2_inv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e_s3" value="@aws-sdk/client-s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10B981;strokeWidth=1.5;dashed=1;startArrow=classic;endArrow=classic;fontColor=#047857;fontSize=10.5;" edge="1" parent="1" source="p2_build" target="p2_s3_read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

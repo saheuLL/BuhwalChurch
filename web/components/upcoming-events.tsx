@@ -15,7 +15,7 @@ const eventsData: EventItem[] = [
   {
   id: 1,
   title: ["크리스마스 이브", "성탄 축제"],
-  details: ["12월 20일(주일)", "저녁 시간 추후 공지"]  
+  details: ["12월 20일(주일)", "오후 5시"]  
 },
   {
   id: 2,
