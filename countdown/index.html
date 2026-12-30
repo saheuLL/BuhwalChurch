@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>2027 Countdown</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #fff;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #cross { z-index: 0; } #snow { z-index: 1; } #fw { z-index: 2; }
+  #ui { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  .title { font-size: clamp(14px, 2.4vw, 24px); letter-spacing: .3em; opacity: .75; margin-bottom: 2vh; }
+  .clock { display: flex; gap: clamp(10px, 3vw, 40px); }
+  .unit { display: flex; flex-direction: column; align-items: center; min-width: 1.6em; }
+  .num { font-size: clamp(44px, 12vw, 150px); font-weight: 200; font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 20px rgba(255,255,255,.6), 0 0 60px rgba(255,255,255,.3); line-height: 1; }
+  .lbl { font-size: clamp(10px, 1.4vw, 16px); letter-spacing: .25em; opacity: .6; margin-top: 1vh; }
+  .clock.final .num { color: #ffd98a; font-size: clamp(80px, 30vw, 380px); text-shadow: 0 0 40px rgba(255,200,100,.8); }
+  .clock.final .unit:not(:last-child), .clock.final .lbl { display: none; }
+  #celebrate { display: none; }
+  #celebrate .hny { font-size: clamp(36px, 9vw, 120px); font-weight: 700; letter-spacing: .05em;
+    text-shadow: 0 0 30px rgba(255,215,120,.9), 0 0 80px rgba(255,180,60,.6); color: #fff3d1;
+    animation: pop 1.2s cubic-bezier(.2,1.4,.4,1) both; }
+  #celebrate .sub { margin-top: 2vh; font-size: clamp(18px, 3.5vw, 40px); opacity: .9; animation: pop 1.2s .5s both; }
+  @keyframes pop { from { transform: scale(.3); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+</style>
+</head>
+<body>
+<canvas id="cross"></canvas>
+<canvas id="snow"></canvas>
+<canvas id="fw"></canvas>
+<div id="ui">
+  <div id="counting">
+    <div class="title">2027 새해까지</div>
+    <div class="clock" id="clock">
+      <div class="unit"><div class="num" id="d">00</div><div class="lbl">DAYS</div></div>
+      <div class="unit"><div class="num" id="h">00</div><div class="lbl">HOURS</div></div>
+      <div class="unit"><div class="num" id="m">00</div><div class="lbl">MIN</div></div>
+      <div class="unit"><div class="num" id="s">00</div><div class="lbl">SEC</div></div>
+    </div>
+  </div>
+  <div id="celebrate">
+    <div class="hny">Happy New Year!</div>
+    <div class="sub">2027년 새해 복 많이 받으세요</div>
+  </div>
+</div>
+<script>
+// 테스트: ?t=10 -> 지금부터 10초 뒤 카운트다운 종료, ?t=0 -> 바로 축하 화면
+const q = new URLSearchParams(location.search);
+const TARGET = q.has("t") ? Date.now() + Number(q.get("t")) * 1000
+                          : new Date("2027-01-01T00:00:00+09:00").getTime();
+
+const $ = id => document.getElementById(id);
+const dpr = Math.min(devicePixelRatio || 1, 2);
+let W, H;
+const cv = { cross: $("cross"), snow: $("snow"), fw: $("fw") };
+const cx = {}; for (const k in cv) cx[k] = cv[k].getContext("2d");
+
+function resize() {
+  W = innerWidth; H = innerHeight;
+  for (const k in cv) { cv[k].width = W * dpr; cv[k].height = H * dpr; cx[k].setTransform(dpr, 0, 0, dpr, 0, 0); }
+  drawCross();
+}
+
+// 빛나는 십자가 (배경, 낮은 투명도)
+function drawCross() {
+  const c = cx.cross; c.clearRect(0, 0, W, H);
+  const h = Math.min(H * .8, W * 1.2), w = h * .5, t = h * .075;
+  const x = W / 2, y = H / 2;
+  const g = c.createRadialGradient(x, y, 0, x, y, h * .9);
+  g.addColorStop(0, "rgba(255,255,255,.18)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // 하나의 외곽선(12개 꼭짓점)으로 한 번에 그려서 겹침 자국이 없게 함
+  const y0 = y - h / 2, y1 = y + h / 2, by = y0 + h * .3, a = t / 2, b = w / 2;
+  const P = [[x-a,y0],[x+a,y0],[x+a,by],[x+b,by],[x+b,by+t],[x+a,by+t],
+             [x+a,y1],[x-a,y1],[x-a,by+t],[x-b,by+t],[x-b,by],[x-a,by]];
+  const r = t * .22;
+  c.beginPath();
+  for (let i = 0; i < P.length; i++) {
+    const p0 = P[(i + P.length - 1) % P.length], p1 = P[i], p2 = P[(i + 1) % P.length];
+    const d1 = Math.hypot(p1[0]-p0[0], p1[1]-p0[1]), d2 = Math.hypot(p2[0]-p1[0], p2[1]-p1[1]);
+    const s = [p1[0]+(p0[0]-p1[0])*r/d1, p1[1]+(p0[1]-p1[1])*r/d1];
+    const e = [p1[0]+(p2[0]-p1[0])*r/d2, p1[1]+(p2[1]-p1[1])*r/d2];
+    i ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]);
+    c.quadraticCurveTo(p1[0], p1[1], e[0], e[1]);
+  }
+  c.closePath();
+  c.shadowColor = "rgba(255,255,255,.9)"; c.shadowBlur = h * .15;
+  const cg = c.createLinearGradient(0, y0, 0, y1);
+  cg.addColorStop(0, "rgba(255,255,255,.22)"); cg.addColorStop(1, "rgba(255,255,255,.10)");
+  c.fillStyle = cg; c.fill();
+  c.shadowBlur = 0;
+}
+
+// 눈
+const flakes = [];
+function initSnow() {
+  flakes.length = 0;
+  const n = Math.round(W * H / 9000);
+  for (let i = 0; i < n; i++) flakes.push({
+    x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6,
+    v: Math.random() * 1 + .4, p: Math.random() * 6.28, s: Math.random() * .02 + .005 });
+}
+function snow() {
+  const c = cx.snow; c.clearRect(0, 0, W, H); c.fillStyle = "#fff";
+  for (const f of flakes) {
+    f.y += f.v; f.p += f.s; f.x += Math.sin(f.p) * .5;
+    if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+    c.globalAlpha = .4 + f.r / 4; c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.28); c.fill();
+  }
+  c.globalAlpha = 1;
+}
+
+// 폭죽
+let rockets = [], sparks = [], celebrating = false;
+const COLORS = [[255,215,120],[255,120,120],[120,200,255],[170,255,170],[255,150,255],[255,255,255]];
+function launch() {
+  rockets.push({ x: W * (.15 + Math.random() * .7), y: H, ty: H * (.12 + Math.random() * .4),
+    vy: -(11 + Math.random() * 5), col: COLORS[Math.random() * COLORS.length | 0] });
+}
+function burst(x, y, col) {
+  const n = 100 + Math.random() * 80 | 0, ring = Math.random() < .4;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.28, sp = ring ? 4.5 : Math.random() * 5 + 1;
+    sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col, d: Math.random() * .012 + .008 });
+  }
+}
+function fireworks() {
+  const c = cx.fw; c.clearRect(0, 0, W, H);
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i]; r.y += r.vy; r.vy *= .985;
+    c.fillStyle = "#fff"; c.fillRect(r.x, r.y, 2, 6);
+    // 목표 높이에 닿거나, 감속해서 거의 멈추면(안 터지고 남는 것 방지) 반드시 폭발
+    if (r.y <= r.ty || r.vy > -1.5) { burst(r.x, r.y, r.col); rockets.splice(i, 1); }
+  }
+  c.globalCompositeOperation = "lighter";
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += .06; s.vx *= .985; s.life -= s.d;
+    if (s.life <= 0) { sparks.splice(i, 1); continue; }
+    c.fillStyle = `rgba(${s.col[0]},${s.col[1]},${s.col[2]},${s.life})`;
+    c.beginPath(); c.arc(s.x, s.y, 2, 0, 6.28); c.fill();
+  }
+  c.globalCompositeOperation = "source-over";
+  if (celebrating && sparks.length < 3000) {
+    if (Math.random() < .35) launch();
+    if (Math.random() < .12) { launch(); launch(); }
+  }
+}
+
+function celebrate() {
+  if (celebrating) return;
+  celebrating = true;
+  $("counting").style.display = "none";
+  $("celebrate").style.display = "block";
+  for (let i = 0; i < 24; i++) setTimeout(launch, i * 120);
+}
+
+const pad = n => String(n).padStart(2, "0");
+function tick() {
+  const left = TARGET - Date.now();
+  if (left <= 0) return celebrate();
+  const s = Math.ceil(left / 1000);
+  const clock = $("clock");
+  if (s <= 10) { // 마지막 10초: 큰 숫자
+    clock.classList.add("final");
+    $("s").textContent = s;
+  } else {
+    $("d").textContent = pad(s / 86400 | 0);
+    $("h").textContent = pad(s % 86400 / 3600 | 0);
+    $("m").textContent = pad(s % 3600 / 60 | 0);
+    $("s").textContent = pad(s % 60);
+  }
+}
+
+function frame() { snow(); fireworks(); requestAnimationFrame(frame); }
+addEventListener("resize", () => { resize(); initSnow(); });
+resize(); initSnow(); tick(); frame();
+setInterval(tick, 200);
+</script>
+</body>
+</html>

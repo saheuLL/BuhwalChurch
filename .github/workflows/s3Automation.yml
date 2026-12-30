@@ -3,8 +3,14 @@ name: S3Automation
 on:
   push:
     branches: ["main"]
+    paths-ignore:
+      - "countdown/**"
+      - ".github/workflows/countdown-pages.yml"
   pull_request:
     branches: ["main"]
+    paths-ignore:
+      - "countdown/**"
+      - ".github/workflows/countdown-pages.yml"
 
 jobs:
   #ci 과정
