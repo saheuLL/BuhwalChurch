@@ -13,19 +13,19 @@
   #cross { z-index: 0; } #snow { z-index: 1; } #fw { z-index: 2; }
   #ui { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center; pointer-events: none; }
-  .title { font-size: clamp(14px, 2.4vw, 24px); letter-spacing: .3em; opacity: .75; margin-bottom: 2vh; }
-  .clock { display: flex; gap: clamp(10px, 3vw, 40px); }
+  .title { font-size: clamp(16px, 3vw, 64px); letter-spacing: .3em; opacity: .75; margin-bottom: 2vh; }
+  .clock { display: flex; gap: clamp(10px, 3.5vw, 80px); }
   .unit { display: flex; flex-direction: column; align-items: center; min-width: 1.6em; }
-  .num { font-size: clamp(44px, 12vw, 150px); font-weight: 200; font-variant-numeric: tabular-nums;
+  .num { font-size: clamp(48px, 14vw, 320px); font-weight: 200; font-variant-numeric: tabular-nums;
     text-shadow: 0 0 20px rgba(255,255,255,.6), 0 0 60px rgba(255,255,255,.3); line-height: 1; }
-  .lbl { font-size: clamp(10px, 1.4vw, 16px); letter-spacing: .25em; opacity: .6; margin-top: 1vh; }
-  .clock.final .num { color: #ffd98a; font-size: clamp(80px, 30vw, 380px); text-shadow: 0 0 40px rgba(255,200,100,.8); }
+  .lbl { font-size: clamp(12px, 1.8vw, 36px); letter-spacing: .25em; opacity: .6; margin-top: 1vh; }
+  .clock.final .num { color: #ffd98a; font-size: clamp(80px, 36vh, 700px); text-shadow: 0 0 40px rgba(255,200,100,.8); }
   .clock.final .unit:not(:last-child), .clock.final .lbl { display: none; }
   #celebrate { display: none; }
-  #celebrate .hny { font-size: clamp(36px, 9vw, 120px); font-weight: 700; letter-spacing: .05em;
+  #celebrate .hny { font-size: clamp(36px, 10vw, 240px); font-weight: 700; letter-spacing: .05em;
     text-shadow: 0 0 30px rgba(255,215,120,.9), 0 0 80px rgba(255,180,60,.6); color: #fff3d1;
     animation: pop 1.2s cubic-bezier(.2,1.4,.4,1) both; }
-  #celebrate .sub { margin-top: 2vh; font-size: clamp(18px, 3.5vw, 40px); opacity: .9; animation: pop 1.2s .5s both; }
+  #celebrate .sub { margin-top: 2vh; font-size: clamp(18px, 4vw, 84px); opacity: .9; animation: pop 1.2s .5s both; }
   @keyframes pop { from { transform: scale(.3); opacity: 0 } to { transform: scale(1); opacity: 1 } }
 </style>
 </head>
@@ -69,7 +69,7 @@ function resize() {
 // 빛나는 십자가 (배경, 낮은 투명도)
 function drawCross() {
   const c = cx.cross; c.clearRect(0, 0, W, H);
-  const h = Math.min(H * .8, W * 1.2), w = h * .5, t = h * .075;
+  const h = Math.min(H * .8, W * 1.2), w = h * .64, t = h * .11;
   const x = W / 2, y = H / 2;
   const g = c.createRadialGradient(x, y, 0, x, y, h * .9);
   g.addColorStop(0, "rgba(255,255,255,.18)"); g.addColorStop(1, "rgba(255,255,255,0)");
